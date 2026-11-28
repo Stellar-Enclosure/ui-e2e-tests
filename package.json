@@ -1,0 +1,29 @@
+{
+  "name": "@stellar-enclosure/ui-e2e-tests",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Black-box UI E2E automation test repository for Stellar Enclosure (Playwright + Allure)",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:auth": "playwright test --grep @auth",
+    "test:portal": "playwright test --project=portal",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "report:playwright": "playwright show-report reports/playwright",
+    "report:allure:generate": "allure generate reports/allure-results -o reports/allure-report --clean",
+    "report:allure:open": "allure open reports/allure-report",
+    "clean:reports": "rm -rf reports test-results"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^24.0.0",
+    "allure-commandline": "^2.34.0",
+    "allure-playwright": "^3.2.0",
+    "dotenv": "^16.5.0",
+    "typescript": "^5.8.0"
+  }
+}

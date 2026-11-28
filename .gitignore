@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Local environment & secrets (NEVER commit real credentials)
+.env
+.env.local
+.env.*.local
+.auth/
+
+# Test artifacts & reports
+test-results/
+reports/
+playwright-report/
+allure-results/
+allure-report/
+blob-report/
+
+# OS & editor
+.DS_Store
+.idea/
+.vscode/
+*.log
