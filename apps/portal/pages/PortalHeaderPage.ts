@@ -1,50 +1,42 @@
 import { expect, type Locator, type Page } from '@playwright/test'
 
 /**
- * Black-box Page Object for the Portal top bar user & auth menu.
+ * Black-box Page Object for the authenticated Portal workbench top bar (`PortalLayout`).
  * Uses user-facing ARIA labels and visible text rather than internal CSS/component details.
  */
 export class PortalHeaderPage {
+  readonly appLauncherButton: Locator
   readonly userMenuButton: Locator
+  readonly logoutMenuItem: Locator
   readonly errorAlert: Locator
 
   constructor(private readonly page: Page) {
-    this.userMenuButton = page.getByRole('button', { name: '用户菜单' })
+    this.appLauncherButton = page.getByRole('button', { name: /应用目录|Applications/ })
+    this.userMenuButton = page.getByRole('button', { name: /用户菜单|User menu/ })
+    this.logoutMenuItem = page.getByRole('menuitem', { name: /退出登录|Sign Out/ })
     this.errorAlert = page.getByRole('alert')
   }
 
-  async openHome(baseUrl?: string): Promise<void> {
-    await this.page.goto(baseUrl ?? '/')
+  async expectSignedIn(expectedDisplayOrUsername?: string): Promise<void> {
+    await expect(this.appLauncherButton).toBeVisible()
     await expect(this.userMenuButton).toBeVisible()
+    if (expectedDisplayOrUsername) {
+      await expect(this.userMenuButton).toContainText(expectedDisplayOrUsername)
+    }
   }
 
   async openUserMenu(): Promise<void> {
     await this.userMenuButton.click()
+    await expect(this.logoutMenuItem).toBeVisible()
   }
 
-  async clickLogin(): Promise<void> {
+  async logout(): Promise<void> {
     await this.openUserMenu()
-    await this.page.getByRole('menuitem', { name: '登录' }).click()
+    await this.logoutMenuItem.click()
   }
 
-  async clickLocalLogout(): Promise<void> {
-    await this.openUserMenu()
-    await this.page.getByRole('menuitem', { name: '退出当前门户' }).click()
-  }
-
-  async clickSsoLogout(): Promise<void> {
-    await this.openUserMenu()
-    await this.page.getByRole('menuitem', { name: '统一退出（SSO）' }).click()
-  }
-
-  async expectSignedOut(): Promise<void> {
-    await expect(this.userMenuButton).toContainText('登录')
-  }
-
-  async expectSignedIn(tenantId: string, expectedSubject?: string): Promise<void> {
-    await expect(this.userMenuButton).toContainText(`租户 ${tenantId}`)
-    if (expectedSubject) {
-      await expect(this.userMenuButton).toContainText(expectedSubject)
-    }
+  async openAppLauncher(): Promise<void> {
+    await this.appLauncherButton.click()
+    await expect(this.page.getByRole('dialog')).toBeVisible()
   }
 }

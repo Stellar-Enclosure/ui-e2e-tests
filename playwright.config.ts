@@ -27,9 +27,9 @@ export default defineConfig({
         suiteTitle: true,
         environmentInfo: {
           E2E_ENV: env.envName,
+          TENANT_CODE: env.tenantCode,
+          TENANT_ORIGIN: env.tenantOrigin,
           PORTAL_URL: env.urls.portal,
-          SHOUBING_URL: env.urls.shoubing,
-          TENANT_ID: env.tenantId,
           NODE_VERSION: process.version,
         },
       },
@@ -44,6 +44,7 @@ export default defineConfig({
     navigationTimeout: 30_000,
     locale: 'zh-CN',
     timezoneId: 'Asia/Shanghai',
+    reducedMotion: 'reduce',
     viewport: { width: 1440, height: 900 },
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
@@ -62,19 +63,17 @@ export default defineConfig({
         baseURL: env.urls.portal,
       },
     },
-    {
-      name: 'shoubing',
-      testDir: './apps/shoubing/specs',
-      use: {
-        ...devices['Desktop Chrome'],
-        baseURL: env.urls.shoubing,
-      },
-    },
-    // Future apps can be enabled as specs are added:
-    // { name: 'jianshen', testDir: './apps/jianshen/specs', use: { ...devices['Desktop Chrome'], baseURL: env.urls.jianshen } },
+    // Enable additional app projects as specs are added under apps/<app>/specs:
+    // { name: 'tianquan', testDir: './apps/tianquan/specs', use: { ...devices['Desktop Chrome'], baseURL: env.urls.tianquan } },
     // { name: 'tianshu', testDir: './apps/tianshu/specs', use: { ...devices['Desktop Chrome'], baseURL: env.urls.tianshu } },
     // { name: 'yuheng', testDir: './apps/yuheng/specs', use: { ...devices['Desktop Chrome'], baseURL: env.urls.yuheng } },
     // { name: 'yaoguang', testDir: './apps/yaoguang/specs', use: { ...devices['Desktop Chrome'], baseURL: env.urls.yaoguang } },
     // { name: 'tianji', testDir: './apps/tianji/specs', use: { ...devices['Desktop Chrome'], baseURL: env.urls.tianji } },
+    // { name: 'tianxuan', testDir: './apps/tianxuan/specs', use: { ...devices['Desktop Chrome'], baseURL: env.urls.tianxuan } },
+    // { name: 'kaiyang', testDir: './apps/kaiyang/specs', use: { ...devices['Desktop Chrome'], baseURL: env.urls.kaiyang } },
+    // { name: 'chuanshe', testDir: './apps/chuanshe/specs', use: { ...devices['Desktop Chrome'], baseURL: env.urls.chuanshe } },
+    // { name: 'zongren', testDir: './apps/zongren/specs', use: { ...devices['Desktop Chrome'], baseURL: env.urls.zongren } },
+    // { name: 'bodu', testDir: './apps/bodu/specs', use: { ...devices['Desktop Chrome'], baseURL: env.urls.bodu } },
+    // { name: 'liesi', testDir: './apps/liesi/specs', use: { ...devices['Desktop Chrome'], baseURL: env.urls.liesi } },
   ],
 })
